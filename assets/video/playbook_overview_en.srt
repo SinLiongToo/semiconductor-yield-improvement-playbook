@@ -1,0 +1,288 @@
+1
+00:00:00,000 --> 00:00:04,222
+Welcome to the Semiconductor Yield Improvement Engineering Playbook.
+
+2
+00:00:04,222 --> 00:00:08,134
+Modern chip manufacturing spans five hundred to fifteen hundred
+
+3
+00:00:08,134 --> 00:00:09,003
+process steps.
+
+4
+00:00:09,003 --> 00:00:13,163
+Yet when test yield drops, over forty percent of initial excursions
+
+5
+00:00:13,163 --> 00:00:15,088
+are not raw fab defects at all.
+
+6
+00:00:15,088 --> 00:00:19,434
+They are pseudo yield loss caused by test hardware, program timing, or
+
+7
+00:00:19,434 --> 00:00:20,490
+metrology errors.
+
+8
+00:00:20,490 --> 00:00:24,836
+This playbook walks through an eleven-phase lifecycle, from Phase Zero
+
+9
+00:00:24,836 --> 00:00:28,872
+to Phase Ten, to separate true process defects from false alarms.
+
+10
+00:00:29,422 --> 00:00:33,643
+In Phases Zero and One, we establish the yield baseline and data
+
+11
+00:00:33,643 --> 00:00:34,170
+lineage.
+
+12
+00:00:34,170 --> 00:00:38,523
+We decompose gross die potential into shipped yield using Poisson,
+
+13
+00:00:38,523 --> 00:00:41,161
+Murphy, and Seeds defect-density models.
+
+14
+00:00:41,161 --> 00:00:45,447
+Then we link every die across Fab, WAT, Wafer Sort, Assembly, and
+
+15
+00:00:45,447 --> 00:00:49,998
+Final Test using lot IDs, wafer X-Y coordinates, Electronic Chip IDs,
+
+16
+00:00:49,998 --> 00:00:52,438
+and binary STDF version four records.
+
+17
+00:00:52,988 --> 00:00:55,976
+Phase Two analyzes spatial wafer-map signatures.
+
+18
+00:00:55,976 --> 00:01:00,333
+Random particles behave very differently from systematic patterns like
+
+19
+00:01:00,333 --> 00:01:04,130
+edge rings, center spots, CMP scratches, clusters, bullseyes,
+
+20
+00:01:04,130 --> 00:01:06,434
+checkerboards, and reticle repeaters.
+
+21
+00:01:06,434 --> 00:01:10,666
+By combining radial profiles, exposure shot overlays, and probe-site
+
+22
+00:01:10,666 --> 00:01:14,899
+balance, engineers pinpoint whether an issue belongs to the fab, the
+
+23
+00:01:14,899 --> 00:01:16,580
+reticle, or the test floor.
+
+24
+00:01:17,130 --> 00:01:21,505
+Phase Three is the non-process filter: never waste fab capacity on
+
+25
+00:01:21,505 --> 00:01:22,499
+test artifacts.
+
+26
+00:01:22,499 --> 00:01:26,609
+Before escalating to process tools, verify contact resistance,
+
+27
+00:01:26,609 --> 00:01:31,250
+four-wire Kelvin sense integrity, probe-card planarity, and multi-site
+
+28
+00:01:31,250 --> 00:01:31,581
+skew.
+
+29
+00:01:31,581 --> 00:01:36,022
+Audit Gage R and R, guardband margins, power-rail IR droop, and OTP
+
+30
+00:01:36,022 --> 00:01:37,746
+trimming conditions first.
+
+31
+00:01:38,296 --> 00:01:42,370
+Once test noise is ruled out, Phase Four isolates true wafer-fab
+
+32
+00:01:42,370 --> 00:01:43,007
+variation.
+
+33
+00:01:43,007 --> 00:01:47,399
+We map device behavior across TT, FF, SS, FS, and SF process corners,
+
+34
+00:01:47,399 --> 00:01:51,537
+then run nested ANOVA to separate lot-to-lot, wafer-to-wafer, and
+
+35
+00:01:51,537 --> 00:01:52,937
+within-wafer variance.
+
+36
+00:01:52,937 --> 00:01:57,011
+Chamber commonality tests using Chi-square and ANOVA—paired with
+
+37
+00:01:57,011 --> 00:02:01,340
+lithography defect atlases—drive clean, evidence-based handoffs with
+
+38
+00:02:01,340 --> 00:02:02,104
+the foundry.
+
+39
+00:02:02,654 --> 00:02:07,034
+Phase Five moves downstream to Packaging, Final Test, and System-Level
+
+40
+00:02:07,034 --> 00:02:07,347
+Test.
+
+41
+00:02:07,347 --> 00:02:11,728
+Cross-stage fallout between Wafer Sort and Final Test exposes physical
+
+42
+00:02:11,728 --> 00:02:15,294
+assembly failures: wire-bond lift, flip-chip bump cracks,
+
+43
+00:02:15,294 --> 00:02:17,797
+mold-compound stress, and thermal voids.
+
+44
+00:02:17,797 --> 00:02:21,802
+At the same time, we inspect ATE sockets, handler alignment, and
+
+45
+00:02:21,802 --> 00:02:26,120
+active thermal control across high-speed platforms like the Advantest
+
+46
+00:02:26,120 --> 00:02:26,558
+V93000.
+
+47
+00:02:27,108 --> 00:02:31,196
+Phase Six bridges parametric margin and zero-defect reliability.
+
+48
+00:02:31,196 --> 00:02:35,221
+Beyond Cp and Cpk centering, automotive-grade screening applies
+
+49
+00:02:35,221 --> 00:02:39,437
+AEC-Q001 static and dynamic Part Average Testing, nearest-neighbor
+
+50
+00:02:39,437 --> 00:02:41,864
+residuals, and spatial scratch inking.
+
+51
+00:02:41,864 --> 00:02:46,208
+For advanced multi-die packages, inline defect screening—such as KLA
+
+52
+00:02:46,208 --> 00:02:50,488
+I-PAT and the Known Good Die KGx mindset—catches latent reliability
+
+53
+00:02:50,488 --> 00:02:52,596
+risks before expensive packaging.
+
+54
+00:02:53,146 --> 00:02:56,961
+Phases Seven and Eight close the physical and customer loops.
+
+55
+00:02:56,961 --> 00:03:01,215
+Failure analysis teams localize faults with EMMI, OBIRCH, and C-SAM,
+
+56
+00:03:01,215 --> 00:03:05,030
+then confirm root cause via FIB cross-sections, SEM, and TEM.
+
+57
+00:03:05,030 --> 00:03:09,033
+When customer RMAs occur, Good-Die-in-a-Bad-Neighborhood spatial
+
+58
+00:03:09,033 --> 00:03:12,723
+backtracking ensures neighboring at-risk dies are contained
+
+59
+00:03:12,723 --> 00:03:13,474
+immediately.
+
+60
+00:03:14,024 --> 00:03:17,915
+Phases Nine and Ten lock in corrective action and ramp governance
+
+61
+00:03:17,915 --> 00:03:21,506
+through 8D closure, SPC and APC limits, and audit readiness.
+
+62
+00:03:21,506 --> 00:03:25,456
+To support daily engineering decisions offline, this playbook also
+
+63
+00:03:25,456 --> 00:03:29,646
+includes five interactive JavaScript calculators: defect-density yield
+
+64
+00:03:29,646 --> 00:03:33,836
+models, an eight-signature wafer simulator, a root-cause triangulator,
+
+65
+00:03:33,836 --> 00:03:37,786
+a chamber commonality ANOVA and Chi-square tool, and a Cpk and PAT
+
+66
+00:03:37,786 --> 00:03:38,744
+margin analyzer.
+
+67
+00:03:39,294 --> 00:03:43,109
+In summary, world-class yield engineering is a bidirectional closed
+
+68
+00:03:43,109 --> 00:03:47,094
+loop: filter test artifacts early, triangulate cross-stage data, prove
+
+69
+00:03:47,094 --> 00:03:50,738
+root cause physically, and feed statistical guardrails back into
+
+70
+00:03:50,738 --> 00:03:51,535
+manufacturing.
+
+71
+00:03:51,535 --> 00:03:55,406
+Explore the full interactive suite and formulas below to apply these
+
+72
+00:03:55,406 --> 00:03:57,342
+methods directly to your own data.
+

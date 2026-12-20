@@ -8,6 +8,14 @@ Entry format / 格式:
 `## YYYY-MM-DD — <agent> — <short title>` then bullets: what changed, why, caveats for the next agent.
 
 ---
+## 2026-12-21 — Google Antigravity — Rev. AZ: 1080p English overview video (Phase 0–10)
+
+- Generated a 3:57 1080p narrated English overview video covering the full playbook (Phase 0–10) using the `audio-image-subtitle-video` skill pipeline (`make_video.py --scene` across 10 dark-mode English slides captured from `index.html`, with `edge-tts` `en-US-GuyNeural` narration and burned-in English subtitles).
+- Added offline deliverables under `assets/video/`: `playbook_overview_en.mp4` (9.05 MB), `playbook_overview_en.srt`, `playbook_overview_en.vtt`, and `playbook_overview_poster.jpg` (71.8 KB).
+- Embedded an interactive HTML5 `<video>` player (`#playbook-overview-video`) at the top of `#overview` with bilingual labels, light/dark theme tokens, 10 chapter jump buttons, and MP4/SRT download links.
+- Bumped header and footer revision to Rev. AZ and updated both Last Updated timestamps to `2026-12-21 05:30 (Asia/Taipei)`. Temporary build scripts/slides remain in git-ignored `scripts/archive/video_build/`.
+
+---
 ## 2026-11-04 — Claude Code — Rev. AY: KGx video in the I-PAT reference box
 
 - At the user's request, the KLA KGx talk (https://www.youtube.com/watch?v=cFCGYzWr_34) is now also referenced in §6.4.6's "KLA Official Benchmark Reference" box. There is a "▶ Video" button next to the PDF button, plus a bilingual citation line that links to §6.4.7. The talk was already cited in §6.4.7 and Appendix D.

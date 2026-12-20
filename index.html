@@ -1348,7 +1348,7 @@
       </div>
       <div>
         <span class="zh">版次狀態</span><span class="en">Revision</span>
-        <b>Rev. AY (KGx Video Reference)</b>
+        <b>Rev. AZ (Playbook Overview Video)</b>
       </div>
       <div>
         <span class="zh">適用對象</span><span class="en">Audience</span>
@@ -1356,7 +1356,7 @@
       </div>
       <div>
         <span class="zh">最後修訂</span><span class="en">Last Updated</span>
-        <b>2026-11-04 17:12 (Asia/Taipei)</b>
+        <b>2026-12-21 05:30 (Asia/Taipei)</b>
       </div>
     </div>
   </header>
@@ -1701,6 +1701,51 @@
               Modern semiconductor manufacturing involves between 500 and 1,500 steps. When test yield drops, <b>over 40% of initial yield excursions are NOT caused by raw fab process particle defects</b>, but rather by <b>test hardware contact resistance, probe card/socket wear, test program timing marginality, metrology errors (Gage R&R), or raw substrate/diffusion material variations</b>—creating severe "Pseudo Yield Loss" and excessive overkill.
             </span>
           </p>
+
+          <figure id="playbook-overview-video" style="padding:18px; background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; margin:18px 0 22px 0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <div>
+                <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--accent); letter-spacing:0.06em; text-transform:uppercase;">
+                  <span class="zh">▶ 影音導覽 · 1080P 英文旁白與字幕（3 分 57 秒）</span>
+                  <span class="en">▶ VIDEO WALKTHROUGH · 1080P ENGLISH NARRATION &amp; SUBTITLES (3:57)</span>
+                </div>
+                <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--ink); margin-top:2px;">
+                  <span class="zh">半導體良率改善實務手冊總覽（Phase 0–10 全流程導讀）</span>
+                  <span class="en">Semiconductor Yield Improvement Playbook Overview (Phase 0–10)</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a class="btn btn-outline" href="assets/video/playbook_overview_en.mp4" download style="padding:5px 10px; font-size:12px; text-decoration:none;">
+                  <span class="zh">⬇ 下載 MP4</span><span class="en">⬇ Download MP4</span>
+                </a>
+                <a class="btn btn-outline" href="assets/video/playbook_overview_en.srt" download style="padding:5px 10px; font-size:12px; text-decoration:none;">
+                  <span class="zh">⬇ 字幕 SRT</span><span class="en">⬇ Subtitles SRT</span>
+                </a>
+              </div>
+            </div>
+            <video id="overviewVideoPlayer" controls preload="metadata" poster="assets/video/playbook_overview_poster.jpg" style="width:100%; max-width:960px; display:block; margin:0 auto; border-radius:6px; border:1px solid var(--border); background:#0b1110;">
+              <source src="assets/video/playbook_overview_en.mp4" type="video/mp4">
+              <track kind="subtitles" srclang="en" label="English (VTT)" src="assets/video/playbook_overview_en.vtt">
+              <span class="zh">您的瀏覽器不支援 HTML5 影片播放，請點擊上方按鈕下載 MP4。</span>
+              <span class="en">Your browser does not support HTML5 video playback. Use the Download MP4 button above.</span>
+            </video>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:12px;">
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=0;v.play();"><span class="zh">0:00 總覽</span><span class="en">0:00 Overview</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=29.42;v.play();"><span class="zh">0:29 Phase 0–1</span><span class="en">0:29 Phase 0–1</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=52.99;v.play();"><span class="zh">0:53 Phase 2</span><span class="en">0:53 Phase 2</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=77.13;v.play();"><span class="zh">1:17 Phase 3</span><span class="en">1:17 Phase 3</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=98.30;v.play();"><span class="zh">1:38 Phase 4</span><span class="en">1:38 Phase 4</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=122.65;v.play();"><span class="zh">2:03 Phase 5</span><span class="en">2:03 Phase 5</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=147.11;v.play();"><span class="zh">2:27 Phase 6</span><span class="en">2:27 Phase 6</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=173.15;v.play();"><span class="zh">2:53 Phase 7–8</span><span class="en">2:53 Phase 7–8</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=194.02;v.play();"><span class="zh">3:14 Phase 9–10</span><span class="en">3:14 Phase 9–10</span></button>
+              <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11.5px;" onclick="const v=document.getElementById('overviewVideoPlayer');v.currentTime=219.29;v.play();"><span class="zh">3:39 閉環總結</span><span class="en">3:39 Closed-Loop</span></button>
+            </div>
+            <figcaption style="margin-top:10px;">
+              <span class="zh">影片 OV.0：本手冊 10 大章節（Phase 0–10）完整英文語音導覽與內嵌英文字幕，支援離線本機播放與章節快速跳轉。</span>
+              <span class="en">Video OV.0: Full 10-scene English narrated walkthrough of this playbook (Phase 0–10) with burned-in English subtitles, offline playback, and chapter jump controls.</span>
+            </figcaption>
+          </figure>
 
           <figure>
             <svg id="fig01-svg" viewBox="0 0 1180 295" style="width:100%; height:auto; font-family:var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);" xmlns="http://www.w3.org/2000/svg">
@@ -18114,11 +18159,11 @@
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="badge badge-green" style="font-size:11px; padding:2px 8px;">● LIVE VERIFIED</span>
-        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. AY</span>
+        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. AZ</span>
       </div>
       <div style="font-family:var(--font-mono); font-size:12px; color:var(--ink);">
         <span class="zh">最後更新日期：</span><span class="en">Last Updated: </span>
-        <b style="color:var(--accent);">2026-11-04 17:12 (Asia/Taipei)</b>
+        <b style="color:var(--accent);">2026-12-21 05:30 (Asia/Taipei)</b>
       </div>
     </div>
   </footer>
