@@ -1348,7 +1348,7 @@
       </div>
       <div>
         <span class="zh">版次狀態</span><span class="en">Revision</span>
-        <b>Rev. BB (FOUP Location &amp; Slot-Order Q-Time)</b>
+        <b>Rev. BC (OSAT Q-Time &amp; Sidewall Plating)</b>
       </div>
       <div>
         <span class="zh">適用對象</span><span class="en">Audience</span>
@@ -1356,7 +1356,7 @@
       </div>
       <div>
         <span class="zh">最後修訂</span><span class="en">Last Updated</span>
-        <b>2026-12-21 14:24 (Asia/Taipei)</b>
+        <b>2026-12-21 14:35 (Asia/Taipei)</b>
       </div>
     </div>
   </header>
@@ -1446,6 +1446,7 @@
           <li><a href="#sec_5_6"><span class="zh">5.6 頻率功耗分級與預燒老化</span><span class="en">5.6 Speed Binning & HTOL</span></a></li>
           <li><a href="#sec_5_7"><span class="zh">5.7 封裝工程認證與防禦閉環</span><span class="en">5.7 Package Qual & Defense</span></a></li>
           <li><a href="#sec_5_8"><span class="zh">5.8 Advantest V93000 架構實務</span><span class="en">5.8 Advantest V93000 Guide</span></a></li>
+          <li><a href="#sec_5_9"><span class="zh">5.9 封測與先進封裝 Q-Time 與側壁電鍍偏薄</span><span class="en">5.9 OSAT Q-Time &amp; Sidewall Plating</span></a></li>
         </ul>
       </li>
       <li>
@@ -1621,6 +1622,7 @@
             <li><a href="#sec_5_6"><span class="zh">5.6 頻率功耗分級與預燒老化</span><span class="en">5.6 Speed Binning & HTOL</span></a></li>
             <li><a href="#sec_5_7"><span class="zh">5.7 封裝工程認證與防禦閉環</span><span class="en">5.7 Package Qual & Defense</span></a></li>
             <li><a href="#sec_5_8"><span class="zh">5.8 Advantest V93000 架構實務</span><span class="en">5.8 Advantest V93000 Guide</span></a></li>
+            <li><a href="#sec_5_9"><span class="zh">5.9 封測與先進封裝 Q-Time 與側壁電鍍偏薄</span><span class="en">5.9 OSAT Q-Time &amp; Sidewall Plating</span></a></li>
           </ul>
         </li>
         <li>
@@ -11489,6 +11491,102 @@
               2. <b>Real-time SmarTest Thermal Diode Feedback:</b> Utilize V93000 high-speed ADCs to continuously sample on-die diode drop (\(V_{be}\)), driving closed-loop millisecond PID control with the handler to eliminate thermal false rejects.
             </span>
           </div>
+
+          <h3 id="sec_5_9">
+            <span class="zh">5.9 封測與先進封裝 Q-Time 管控、側壁電鍍偏薄與料盒順序效應</span>
+            <span class="en">5.9 OSAT &amp; Advanced Packaging Q-Time Control, Sidewall Plating Thinning &amp; Magazine-Order Effects</span>
+          </h3>
+          <p>
+            <span class="zh">
+              與前段晶圓廠的 Q-Time 機理相同（詳見 <a href="#sec_4_7">§4.7</a>），<b>凸塊（Bumping）、重分佈層（RDL）、銅柱（Cu Pillar）、WLCSP、Fan-Out 與傳統 OSAT 封裝組裝</b>同樣對等候時間與暫存環境高度敏感——且因封測廠無塵室相對濕度普遍較高（45–55% RH）且 AMC 管制較寬鬆，表面氧化與吸濕劣化往往更快。其中，<b>電鍍側壁厚度偏薄（Thinner Sidewall Plating）</b>是先進封裝最經典的 Q-Time 良率殺手之一：
+            </span>
+            <span class="en">
+              The same Q-time physics from front-end wafer fabs (see <a href="#sec_4_7">§4.7</a>) hits <b>Bumping, RDL, Cu Pillar, WLCSP, Fan-Out, and OSAT assembly</b> just as hard—often faster because assembly cleanrooms run at higher humidity (45–55% RH) with looser AMC filtration. In particular, <b>thinner sidewall plating</b> is one of the most notorious Q-time yield and reliability killers in advanced packaging:
+            </span>
+          </p>
+
+          <div class="callout danger">
+            <div class="callout-title">
+              <span>⚡</span>
+              <span class="zh">先進封裝 Bumping / RDL 側壁電鍍偏薄之 Q-Time 物理機理</span>
+              <span class="en">Why Excessive Q-Time Causes Thinner Sidewall Plating in Bumping / RDL</span>
+            </div>
+            <ul>
+              <li>
+                <span class="zh"><b>PVD 晶種層（Ti/Cu Seed）→ 微影 → 電鍍（ECP）</b>：在高深寬比導通孔（Via）、溝槽或厚光阻開口中，PVD 濺鍍銅晶種在<b>側壁與底角處原本階梯覆蓋率（Step Coverage）就最薄</b>。若等候時間過長或於開放載具滯留，空氣中 \(\text{O}_2/\text{H}_2\text{O}\) 會將這層極薄側壁銅氧化成疏鬆的 \(\text{Cu}_2\text{O}/\text{CuO}\)。一旦進入酸性電鍍液或鍍前微蝕（Micro-Etch），氧化側壁不是被直接蝕失（Seed Loss）就是呈現高片電阻，直接造成<b>側壁電鍍偏薄、縮頸（Necking）、角部／側壁空洞，或在溫度循環（TCT）後發生 RDL 斷裂</b>。</span>
+                <span class="en"><b>PVD Seed (Ti/Cu) → Litho → Electroplating (ECP)</b>: Inside high-aspect-ratio vias, trenches, or thick-resist openings, PVD Cu seed step coverage is already thinnest along the <b>sidewalls and bottom corners</b>. During excessive Q-time, ambient \(\text{O}_2/\text{H}_2\text{O}\) converts that thin sidewall Cu into porous \(\text{Cu}_2\text{O}/\text{CuO}\). Upon entering the acidic plating bath or pre-wet micro-etch, the oxidized sidewall either dissolves away (seed loss) or creates high local resistance—producing <b>thinner sidewall plating, necking, corner/sidewall voids, and open RDL cracks</b> during thermal cycling.</span>
+              </li>
+              <li>
+                <span class="zh"><b>去殘膠（Descum）／酸活化 → 電鍍（ECP）</b>：去膠或酸洗後延遲上鍍，表面迅速再氧化與疏水回復（Hydrophobic Recovery），導致微細開口潤濕不良、滯留微氣泡，引發<b>非潤濕空洞（Non-Wetting Voids）與凸塊共面性（Coplanarity）異常</b>。</span>
+                <span class="en"><b>Descum / Acid Activation → ECP</b>: Delayed transfer after plasma descum or acid dip drives surface re-oxidation and hydrophobic recovery, causing poor wetting inside fine openings—trapping micro-bubbles and causing <b>non-wetting voids and bump coplanarity failures</b>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th><span class="zh">封裝／組裝關鍵迴路</span><span class="en">Packaging / Assembly Loop</span></th>
+                <th><span class="zh">典型 Q-Time</span><span class="en">Typical Q-Time</span></th>
+                <th><span class="zh">物理／化學機理</span><span class="en">Physical / Chemical Mechanism</span></th>
+                <th><span class="zh">良率與可靠度缺陷</span><span class="en">Yield / Reliability Defect</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="zh"><b>UBM / 銅晶種層 → 電鍍 (ECP)</b><br><i>(RDL / Cu Pillar / TSV)</i></span><span class="en"><b>UBM / Cu Seed → ECP</b><br><i>(RDL / Cu Pillar / TSV)</i></span></td>
+                <td><span class="zh">2–8 小時</span><span class="en">2–8 hrs</span></td>
+                <td><span class="zh">側壁薄晶種層氧化與微蝕銅損耗（Seed Loss）</span><span class="en">Sidewall Cu seed oxidation &amp; micro-etch seed loss</span></td>
+                <td><span class="zh"><b>側壁電鍍偏薄</b>、側壁／底角空洞、高 \(R_v\)、RDL 疲勞裂紋</span><span class="en"><b>Thinner sidewall plating</b>, sidewall/corner voids, high \(R_v\), RDL crack</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>化學鎳 → 浸金 (ENIG / ENEPIG)</b></span><span class="en"><b>Electroless Ni → Immersion Au (ENIG / ENEPIG)</b></span></td>
+                <td><span class="zh">數分鐘–2 小時</span><span class="en">Minutes–2 hrs</span></td>
+                <td><span class="zh">鎳表面鈍化／氧化與浸金過度置換腐蝕</span><span class="en">Ni surface passivation/oxidation &amp; hyper-corrosion</span></td>
+                <td><span class="zh"><b>黑墊（Black Pad）</b>富磷脆性介面 → 跌落／衝擊焊點脆斷</span><span class="en"><b>Black Pad</b> (P-rich brittle Ni interface) → brittle solder fracture under drop/shock</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>電漿清洗 → 打線 (Wire Bond)</b><br><i>(黏晶烘烤後)</i></span><span class="en"><b>Plasma Clean → Wire Bond</b><br><i>(after Die-Attach Cure)</i></span></td>
+                <td><span class="zh">4–12 小時</span><span class="en">4–12 hrs</span></td>
+                <td><span class="zh">焊墊再氧化、銀膠溢膠釋氣（Epoxy Bleed）與 \(\text{F}^-/\text{Cl}^-\) 殘留活化</span><span class="en">Bond-pad re-oxidation, epoxy bleed/outgassing, \(\text{F}^-/\text{Cl}^-\) residue</span></td>
+                <td><span class="zh"><b>打線不沾黏（NSOP）</b>、焊球剝離、IMC 覆蓋率不足、銅線鍵合腐蝕</span><span class="en"><b>NSOP (Non-Stick on Pad)</b>, lifted ball, weak IMC coverage, Cu-wire corrosion</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>電漿清洗 → 底填 (Underfill) / 封模 (Molding)</b></span><span class="en"><b>Plasma Clean → Underfill / Molding</b></span></td>
+                <td><span class="zh">2–8 小時</span><span class="en">2–8 hrs</span></td>
+                <td><span class="zh">電漿活化表面能衰退（親水→疏水回復）</span><span class="en">Surface energy decay (hydrophobic recovery)</span></td>
+                <td><span class="zh"><b>底填氣泡空洞（Underfill Voids）</b>、毛細流動受阻、<b>EMC 分層（Delamination）</b></span><span class="en"><b>Underfill voids</b>, slow/incomplete capillary flow, <b>EMC delamination</b></span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>助焊劑沾覆／植球 → 迴焊 (Reflow)</b><br><i>(Flip-Chip / BGA)</i></span><span class="en"><b>Flux Dip / Ball Attach → Reflow</b><br><i>(Flip-Chip / BGA)</i></span></td>
+                <td><span class="zh">1–4 小時</span><span class="en">1–4 hrs</span></td>
+                <td><span class="zh">助焊劑溶劑揮發、黏性與去氧化活性下降</span><span class="en">Flux solvent evaporation &amp; tack/activity loss</span></td>
+                <td><span class="zh"><b>枕頭效應（Head-in-Pillow, HiP）</b>、非潤濕開路（NWO）、錫球偏移</span><span class="en"><b>Head-in-Pillow (HiP)</b>, Non-Wet Open (NWO), solder ball shift</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>烘烤 → 真空防潮包裝／SMT 迴焊</b><br><i>(JEDEC J-STD-020 / 033 MSL)</i></span><span class="en"><b>Bake → Dry Pack / SMT Reflow</b><br><i>(JEDEC J-STD-020 / 033 MSL)</i></span></td>
+                <td><span class="zh">16–168 小時<br><i>(MSL 2–5a)</i></span><span class="en">16–168 hrs<br><i>(MSL 2–5a)</i></span></td>
+                <td><span class="zh">有機載板（ABF/BT）與封膠（EMC）吸收環境水氣</span><span class="en">Moisture absorption into ABF/BT substrate &amp; EMC</span></td>
+                <td><span class="zh">260°C 無鉛迴焊時水氣膨脹造成<b>介面分層與爆米花效應（Popcorning）</b></span><span class="en"><b>Interfacial delamination &amp; popcorning</b> during 260°C Pb-free reflow</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout warn">
+            <div class="callout-title">
+              <span>📦</span>
+              <span class="zh">封測現場暫存位置與料盒片序效應（Magazine &amp; Strip-Order Ramp）</span>
+              <span class="en">OSAT Staging Location &amp; Magazine Strip-Order Ramp</span>
+            </div>
+            <p>
+              <span class="zh">
+                與前段 FOUP 存放位置及 Slot 1→25 順序效應完全對應（見 <a href="#sec_4_7_3">§4.7.3</a>）：封測現場中，置於<b>充氮防潮櫃（\(\text{N}_2\) Dry Cabinet）或真空鋁箔防潮袋（Dry-Pack）</b>之基板／晶圓，與暴露於 45–55% RH 廠區開放料盒（Open Magazine）者劣化速率截然不同。當一盒 20 條料條（Strip）掛載於打線機、封模機或電鍍掛架依序作業時，<b>最後一條料條（Strip 20）</b>往往比第一條多暴露數十分鐘至數小時，在 FT／可靠度數據上常呈現隨 <code>Magazine_ID</code> 與 <code>Strip #</code> 單調遞增的失效率斜坡。
+              </span>
+              <span class="en">
+                Mirroring fab FOUP staging and Slot 1→25 ramps (see <a href="#sec_4_7_3">§4.7.3</a>), substrates and wafers stored in an <b>\(\text{N}_2\) dry cabinet or vacuum dry-pack</b> degrade far more slowly than those left in an open magazine on a 45–55% RH assembly floor. When a 20-strip magazine queues on a wire-bonder, molding press, or plating rack, the <b>last strip processed (Strip 20)</b> accumulates substantial extra ambient exposure—often leaving a monotonic failure ramp by <code>Magazine_ID</code> and <code>Strip #</code> in FT and reliability data.
+              </span>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -18466,11 +18564,11 @@
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="badge badge-green" style="font-size:11px; padding:2px 8px;">● LIVE VERIFIED</span>
-        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. BB</span>
+        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. BC</span>
       </div>
       <div style="font-family:var(--font-mono); font-size:12px; color:var(--ink);">
         <span class="zh">最後更新日期：</span><span class="en">Last Updated: </span>
-        <b style="color:var(--accent);">2026-12-21 14:24 (Asia/Taipei)</b>
+        <b style="color:var(--accent);">2026-12-21 14:35 (Asia/Taipei)</b>
       </div>
     </div>
   </footer>

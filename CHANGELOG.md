@@ -8,6 +8,13 @@ Entry format / 格式:
 `## YYYY-MM-DD — <agent> — <short title>` then bullets: what changed, why, caveats for the next agent.
 
 ---
+## 2026-12-21 — Google Antigravity — Rev. BC: §5.9 OSAT & advanced packaging Q-Time, sidewall plating thinning & magazine-order effects
+
+- Added bilingual subsection **§5.9 OSAT & Advanced Packaging Q-Time Control, Sidewall Plating Thinning & Magazine-Order Effects** (`#sec_5_9`) at the end of Phase 5, cross-linked with §4.7 and §4.7.3, and synchronized into both mobile (`details.toc-m`) and desktop (`nav.toc`) TOCs.
+- Covers sidewall Cu seed oxidation / micro-etch seed loss causing thinner sidewall plating, necking, and corner voids in Bumping/RDL/Cu Pillar/TSV; 6 critical packaging/assembly Q-time loops (UBM/Seed→ECP, ENIG/ENEPIG Black Pad, Plasma Clean→Wire Bond, Plasma Clean→Underfill/Molding, Flux/Ball Attach→Reflow HiP/NWO, Bake→Dry Pack/SMT Reflow JEDEC J-STD-020/033 MSL); and OSAT magazine/strip-order ambient exposure ramps.
+- Bumped header and footer revision to Rev. BC and updated both timestamps to `2026-12-21 14:35 (Asia/Taipei)`.
+
+---
 ## 2026-12-21 — Google Antigravity — Rev. BB: §4.7.3 FOUP location, open-door dwell & slot-order effects
 
 - Added bilingual subsection **§4.7.3 FOUP Location, Open-Door Dwell & Slot-Order Effects** (`#sec_4_7_3`) inside §4.7 covering $\text{N}_2$-purged stockers vs. unpurged OHB, docked load-port open-door EFEM dwell, bay/zone AMC hotspots, "dirty FOUP" halogen outgassing, Slot 1→25 processing-order ramps, and the MES Q-time sub-state decomposition formula ($\Delta t_{\text{total}} = \Delta t_{\text{N}_2\text{ stocker}} + \Delta t_{\text{OHB / ambient}} + \Delta t_{\text{load-port open}}$).
