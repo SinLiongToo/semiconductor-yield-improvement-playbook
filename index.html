@@ -1348,7 +1348,7 @@
       </div>
       <div>
         <span class="zh">版次狀態</span><span class="en">Revision</span>
-        <b>Rev. BA (Q-Time Control &amp; Cu/F Micrographs)</b>
+        <b>Rev. BB (FOUP Location &amp; Slot-Order Q-Time)</b>
       </div>
       <div>
         <span class="zh">適用對象</span><span class="en">Audience</span>
@@ -1356,7 +1356,7 @@
       </div>
       <div>
         <span class="zh">最後修訂</span><span class="en">Last Updated</span>
-        <b>2026-12-21 14:17 (Asia/Taipei)</b>
+        <b>2026-12-21 14:24 (Asia/Taipei)</b>
       </div>
     </div>
   </header>
@@ -10117,6 +10117,44 @@
             </ul>
           </div>
 
+          <h4 id="sec_4_7_3">
+            <span class="zh">4.7.3 FOUP 存放位置、開門駐留與片號順序效應（Location &amp; Slot-Order Effects）</span>
+            <span class="en">4.7.3 FOUP Location, Open-Door Dwell &amp; Slot-Order Effects</span>
+          </h4>
+          <p>
+            <span class="zh">
+              實務上，同樣是「等候 4 小時」，FOUP 所在的<b>微環境位置（Microenvironment）</b>可讓氧化與腐蝕速率相差 <b>5 至 10 倍</b>。良率分析時必須從「廠內存放位置」與「FOUP 內部片號順序」兩個維度切入，不可只看總 Q-Time：
+            </span>
+            <span class="en">
+              In fab practice, not all "4 hours of Q-time" are equal—the <b>local microenvironment</b> where a FOUP sits can alter oxidation and corrosion rates by <b>5–10×</b>. Yield diagnosis must separate both <b>fab staging location</b> and <b>inside-FOUP slot position</b> rather than looking only at total queue time:
+            </span>
+          </p>
+          <ul>
+            <li>
+              <span class="zh"><b>充氮儲櫃（\(\text{N}_2\) Stocker / e-Rack）vs. 未充氮天車暫存架（Unpurged OHB）</b>：停放在持續充氮儲櫃（\(\text{RH} &lt; 5\%\)、低 \(\text{O}_2\)）的 FOUP 可有效抑制自然氧化層再生、銅氧化與鹵素水解；反之，滯留於未充氮天車緩衝架（OHT Overhead Buffer, OHB）或人工貨架的同批晶圓會從門縫滲入約 40–45% RH 潔淨室空氣而快速劣化。</span>
+              <span class="en"><b>\(\text{N}_2\)-Purged Stocker / e-Rack vs. Unpurged Overhead Buffer (OHB)</b>: Waiting inside a continuously \(\text{N}_2\)-purged stocker (\(\text{RH} &lt; 5\%\), low \(\text{O}_2\)) suppresses native oxide regrowth, Cu oxidation, and moisture-driven \(\text{F}^-/\text{Cl}^-\) hydrolysis, whereas an unpurged OHT Overhead Buffer (OHB) or manual rack leaks ambient cleanroom air (~40–45% RH) through the door seal.</span>
+            </li>
+            <li>
+              <span class="zh"><b>機台裝載埠開門駐留（Open-Door EFEM Dwell）vs. 密閉儲放</b>：一旦 FOUP 停靠 Load Port 並開啟前門進入機台微環境（EFEM），層流氣體會持續沖刷晶圓表面；此時等待腔體空出或排隊進站的「開門駐留時間」，其銅氧化、ULK 吸濕與胺類 T-Topping 劣化速度遠高於密閉狀態。</span>
+              <span class="en"><b>Docked Load-Port Open-Door Dwell (EFEM) vs. Sealed FOUP</b>: Once docked with its front door open into the tool's EFEM, continuous laminar airflow sweeps across every wafer—making open-door dwell time far more destructive for Cu oxidation, ULK moisture uptake, and amine-driven T-topping than sealed storage.</span>
+            </li>
+            <li>
+              <span class="zh"><b>區域 AMC 熱點（Bay / Zone Hotspots）與「髒 FOUP」交叉污染</b>：將 FOUP 暫存於濕式清洗台（\(\text{HF}/\text{HCl}/\text{NH}_4\text{OH}\)）、乾蝕刻排氣端、CMP 區或化學品管線走廊附近，會承受局部胺類與酸氣尖峰；此外，剛裝過含氟／含氯蝕刻片之 FOUP 盒壁會吸附鹵素並在後續長 Q-Time 期間<b>反釋氣（Outgassing）</b>污染其他正常批次，即便潔淨室整體 AMC 監測正常仍會誘發銅點蝕或鋁墊氟化。</span>
+              <span class="en"><b>Bay / Zone AMC Hotspots &amp; "Dirty FOUP" Cross-Contamination</b>: Staging FOUPs near wet benches (\(\text{HF}/\text{HCl}/\text{NH}_4\text{OH}\)), dry-etch exhausts, CMP bays, or chemical supply corridors exposes wafers to local amine/acid spikes. Likewise, a FOUP that previously carried post-etch wafers absorbs \(\text{F}^-/\text{Cl}^-\) into its polymer walls and <b>outgasses halogens</b> back onto subsequent lots during long queues.</span>
+            </li>
+            <li>
+              <span class="zh"><b>FOUP 內部片號順序斜坡（Slot 1 → Slot 25 Ramp）與門縫梯度</b>：25 片整批開門上機時，最後一片取出的晶圓往往比第一片多承受 30–90 分鐘的開門 EFEM 暴露，導致 WAT/CP 參數（\(R_c\)、\(R_v\) 或微影 CD）呈現<b>隨片號單調惡化的斜坡</b>；而充氮氣流不均或門封老化時，頂／底層（Slot 1–2、24–25）與朝門側晶圓邊緣也常率先劣化。</span>
+              <span class="en"><b>Inside-FOUP Processing-Order Ramp (Slot 1 → Slot 25) &amp; Seal Gradients</b>: During a 25-wafer open load-port run, the last wafer pulled can accumulate 30–90+ minutes of extra open-EFEM exposure compared to the first, creating a <b>monotonic parametric ramp across slot numbers</b> (\(R_c\), \(R_v\), or litho CD). Unbalanced \(\text{N}_2\) purge or worn door seals also hit top/bottom slots (Slots 1–2, 24–25) and door-facing wafer edges first.</span>
+            </li>
+          </ul>
+          <div class="formula">
+            <div class="eq">\[ \Delta t_{\text{total}} = \Delta t_{\text{N}_2\text{ stocker}} + \Delta t_{\text{OHB / ambient}} + \Delta t_{\text{load-port open}} \]</div>
+            <div style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">
+              <span class="zh"><b>MES 診斷切分鐵律</b>：排查 Q-Time 異常時，將等候時間拆解為上述三段並同步比對 <code>FOUP_ID</code>、<code>Stocker/OHB Location</code> 與 <code>Slot #</code> 共模；若良率與 <code>OHB</code>、<code>Load-Port Open</code> 或特定 <code>FOUP_ID</code> 高度相關，即可明確區分為載具位置／污染問題，而非製程腔體異常。</span>
+              <span class="en"><b>MES Sub-State Decomposition Rule</b>: Split \(\Delta t_{\text{total}}\) into these three sub-states and run commonality by <code>FOUP_ID</code>, <code>Stocker/OHB Location</code>, and <code>Slot #</code>. Strong correlation with <code>OHB</code>, <code>Load-Port Open</code> dwell, or a specific <code>FOUP_ID</code> isolates a carrier-location or dirty-FOUP issue rather than a process chamber fault.</span>
+            </div>
+          </div>
+
           <div class="callout good">
             <div class="callout-title">
               <span>🛡️</span>
@@ -18428,11 +18466,11 @@
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="badge badge-green" style="font-size:11px; padding:2px 8px;">● LIVE VERIFIED</span>
-        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. BA</span>
+        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. BB</span>
       </div>
       <div style="font-family:var(--font-mono); font-size:12px; color:var(--ink);">
         <span class="zh">最後更新日期：</span><span class="en">Last Updated: </span>
-        <b style="color:var(--accent);">2026-12-21 14:17 (Asia/Taipei)</b>
+        <b style="color:var(--accent);">2026-12-21 14:24 (Asia/Taipei)</b>
       </div>
     </div>
   </footer>

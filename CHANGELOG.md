@@ -8,6 +8,12 @@ Entry format / 格式:
 `## YYYY-MM-DD — <agent> — <short title>` then bullets: what changed, why, caveats for the next agent.
 
 ---
+## 2026-12-21 — Google Antigravity — Rev. BB: §4.7.3 FOUP location, open-door dwell & slot-order effects
+
+- Added bilingual subsection **§4.7.3 FOUP Location, Open-Door Dwell & Slot-Order Effects** (`#sec_4_7_3`) inside §4.7 covering $\text{N}_2$-purged stockers vs. unpurged OHB, docked load-port open-door EFEM dwell, bay/zone AMC hotspots, "dirty FOUP" halogen outgassing, Slot 1→25 processing-order ramps, and the MES Q-time sub-state decomposition formula ($\Delta t_{\text{total}} = \Delta t_{\text{N}_2\text{ stocker}} + \Delta t_{\text{OHB / ambient}} + \Delta t_{\text{load-port open}}$).
+- Bumped header and footer revision to Rev. BB and updated both timestamps to `2026-12-21 14:24 (Asia/Taipei)`.
+
+---
 ## 2026-12-21 — Google Antigravity — Rev. BA: §4.7 Q-Time control, Cu oxidation/loss & fluorine corrosion
 
 - Added new bilingual subsection **§4.7 Q-Time (Queue Time) Control, Cu Loss/Oxidation & Fluorine Corrosion Analysis** at the end of Phase 4 (`#sec_4_7`), synchronized into both mobile (`details.toc-m`, also removing a duplicate `4.6` entry) and desktop (`nav.toc`, adding `4.6` and `4.7`) TOCs.
