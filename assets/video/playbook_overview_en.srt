@@ -151,138 +151,182 @@ lithography defect atlases—drive clean, evidence-based handoffs with
 the foundry.
 
 39
-00:02:02,654 --> 00:02:07,034
-Phase Five moves downstream to Packaging, Final Test, and System-Level
+00:02:02,654 --> 00:02:06,598
+A critical hidden killer across both Fab and OSAT is Queue Time, or
 
 40
-00:02:07,034 --> 00:02:07,347
-Test.
+00:02:06,598 --> 00:02:09,776
+Q-Time, along with FOUP and magazine staging location.
 
 41
-00:02:07,347 --> 00:02:11,728
-Cross-stage fallout between Wafer Sort and Final Test exposes physical
+00:02:09,776 --> 00:02:13,720
+When wafers wait too long in unpurged overhead buffers or open load
 
 42
-00:02:11,728 --> 00:02:15,294
-assembly failures: wire-bond lift, flip-chip bump cracks,
+00:02:13,720 --> 00:02:17,840
+ports, exposed copper oxidizes, residual fluorine and chlorine trigger
 
 43
-00:02:15,294 --> 00:02:17,797
-mold-compound stress, and thermal voids.
+00:02:17,840 --> 00:02:21,960
+metal corrosion, and thin PVD seed layers on bumping and RDL sidewalls
 
 44
-00:02:17,797 --> 00:02:21,802
-At the same time, we inspect ATE sockets, handler alignment, and
+00:02:21,960 --> 00:02:25,962
+dissolve—causing thinner sidewall plating, electroplating voids, and
 
 45
-00:02:21,802 --> 00:02:26,120
-active thermal control across high-speed platforms like the Advantest
+00:02:25,962 --> 00:02:27,610
+latent reliability failures.
 
 46
-00:02:26,120 --> 00:02:26,558
-V93000.
+00:02:27,610 --> 00:02:31,554
+Splitting MES queue time into nitrogen stocker, ambient buffer, and
 
 47
-00:02:27,108 --> 00:02:31,196
-Phase Six bridges parametric margin and zero-defect reliability.
+00:02:31,554 --> 00:02:35,674
+open-door dwell—and checking FOUP ID and slot order—pinpoints the true
 
 48
-00:02:31,196 --> 00:02:35,221
-Beyond Cp and Cpk centering, automotive-grade screening applies
+00:02:35,674 --> 00:02:36,086
+source.
 
 49
-00:02:35,221 --> 00:02:39,437
-AEC-Q001 static and dynamic Part Average Testing, nearest-neighbor
+00:02:36,636 --> 00:02:41,096
+Phase Five moves downstream to Packaging, Final Test, and System-Level
 
 50
-00:02:39,437 --> 00:02:41,864
-residuals, and spatial scratch inking.
+00:02:41,096 --> 00:02:41,415
+Test.
 
 51
-00:02:41,864 --> 00:02:46,208
-For advanced multi-die packages, inline defect screening—such as KLA
+00:02:41,415 --> 00:02:45,875
+Cross-stage fallout between Wafer Sort and Final Test exposes physical
 
 52
-00:02:46,208 --> 00:02:50,488
-I-PAT and the Known Good Die KGx mindset—catches latent reliability
+00:02:45,875 --> 00:02:49,506
+assembly failures: wire-bond lift, flip-chip bump cracks,
 
 53
-00:02:50,488 --> 00:02:52,596
-risks before expensive packaging.
+00:02:49,506 --> 00:02:53,775
+mold-compound stress, thermal voids, ENIG Black Pad, and MSL reflow
 
 54
-00:02:53,146 --> 00:02:56,961
-Phases Seven and Eight close the physical and customer loops.
+00:02:53,775 --> 00:02:54,476
+popcorning.
 
 55
-00:02:56,961 --> 00:03:01,215
-Failure analysis teams localize faults with EMMI, OBIRCH, and C-SAM,
+00:02:54,476 --> 00:02:58,554
+At the same time, we inspect ATE sockets, handler alignment, and
 
 56
-00:03:01,215 --> 00:03:05,030
-then confirm root cause via FIB cross-sections, SEM, and TEM.
+00:02:58,554 --> 00:03:02,950
+active thermal control across high-speed platforms like the Advantest
 
 57
-00:03:05,030 --> 00:03:09,033
-When customer RMAs occur, Good-Die-in-a-Bad-Neighborhood spatial
+00:03:02,950 --> 00:03:03,396
+V93000.
 
 58
-00:03:09,033 --> 00:03:12,723
-backtracking ensures neighboring at-risk dies are contained
+00:03:03,946 --> 00:03:08,034
+Phase Six bridges parametric margin and zero-defect reliability.
 
 59
-00:03:12,723 --> 00:03:13,474
-immediately.
+00:03:08,034 --> 00:03:12,059
+Beyond Cp and Cpk centering, automotive-grade screening applies
 
 60
-00:03:14,024 --> 00:03:17,915
-Phases Nine and Ten lock in corrective action and ramp governance
+00:03:12,059 --> 00:03:16,275
+AEC-Q001 static and dynamic Part Average Testing, nearest-neighbor
 
 61
-00:03:17,915 --> 00:03:21,506
-through 8D closure, SPC and APC limits, and audit readiness.
+00:03:16,275 --> 00:03:18,702
+residuals, and spatial scratch inking.
 
 62
-00:03:21,506 --> 00:03:25,456
-To support daily engineering decisions offline, this playbook also
+00:03:18,702 --> 00:03:23,046
+For advanced multi-die packages, inline defect screening—such as KLA
 
 63
-00:03:25,456 --> 00:03:29,646
-includes five interactive JavaScript calculators: defect-density yield
+00:03:23,046 --> 00:03:27,326
+I-PAT and the Known Good Die KGx mindset—catches latent reliability
 
 64
-00:03:29,646 --> 00:03:33,836
-models, an eight-signature wafer simulator, a root-cause triangulator,
+00:03:27,326 --> 00:03:29,434
+risks before expensive packaging.
 
 65
-00:03:33,836 --> 00:03:37,786
-a chamber commonality ANOVA and Chi-square tool, and a Cpk and PAT
+00:03:29,984 --> 00:03:33,799
+Phases Seven and Eight close the physical and customer loops.
 
 66
-00:03:37,786 --> 00:03:38,744
-margin analyzer.
+00:03:33,799 --> 00:03:38,053
+Failure analysis teams localize faults with EMMI, OBIRCH, and C-SAM,
 
 67
-00:03:39,294 --> 00:03:43,109
-In summary, world-class yield engineering is a bidirectional closed
+00:03:38,053 --> 00:03:41,868
+then confirm root cause via FIB cross-sections, SEM, and TEM.
 
 68
-00:03:43,109 --> 00:03:47,094
-loop: filter test artifacts early, triangulate cross-stage data, prove
+00:03:41,868 --> 00:03:45,871
+When customer RMAs occur, Good-Die-in-a-Bad-Neighborhood spatial
 
 69
-00:03:47,094 --> 00:03:50,738
-root cause physically, and feed statistical guardrails back into
+00:03:45,871 --> 00:03:49,561
+backtracking ensures neighboring at-risk dies are contained
 
 70
-00:03:50,738 --> 00:03:51,535
-manufacturing.
+00:03:49,561 --> 00:03:50,312
+immediately.
 
 71
-00:03:51,535 --> 00:03:55,406
-Explore the full interactive suite and formulas below to apply these
+00:03:50,862 --> 00:03:54,753
+Phases Nine and Ten lock in corrective action and ramp governance
 
 72
-00:03:55,406 --> 00:03:57,342
+00:03:54,753 --> 00:03:58,344
+through 8D closure, SPC and APC limits, and audit readiness.
+
+73
+00:03:58,344 --> 00:04:02,294
+To support daily engineering decisions offline, this playbook also
+
+74
+00:04:02,294 --> 00:04:06,484
+includes five interactive JavaScript calculators: defect-density yield
+
+75
+00:04:06,484 --> 00:04:10,674
+models, an eight-signature wafer simulator, a root-cause triangulator,
+
+76
+00:04:10,674 --> 00:04:14,624
+a chamber commonality ANOVA and Chi-square tool, and a Cpk and PAT
+
+77
+00:04:14,624 --> 00:04:15,582
+margin analyzer.
+
+78
+00:04:16,132 --> 00:04:19,936
+In summary, world-class yield engineering is a bidirectional closed
+
+79
+00:04:19,936 --> 00:04:23,286
+loop: filter test artifacts early, guard Q-time and carrier
+
+80
+00:04:23,286 --> 00:04:26,976
+microenvironments, triangulate cross-stage data, prove root cause
+
+81
+00:04:26,976 --> 00:04:30,837
+physically, and feed statistical guardrails back into manufacturing.
+
+82
+00:04:30,837 --> 00:04:34,698
+Explore the full interactive suite and formulas below to apply these
+
+83
+00:04:34,698 --> 00:04:36,628
 methods directly to your own data.
 

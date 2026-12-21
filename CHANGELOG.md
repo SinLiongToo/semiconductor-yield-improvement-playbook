@@ -8,6 +8,13 @@ Entry format / 格式:
 `## YYYY-MM-DD — <agent> — <short title>` then bullets: what changed, why, caveats for the next agent.
 
 ---
+## 2026-12-21 — Google Antigravity — Rev. BD: Remade 11-scene 1080p overview video including Q-Time, FOUP location & OSAT sidewall plating
+
+- Re-rendered `assets/video/playbook_overview_en.mp4` (4:37, 10.5 MB) plus synced `.srt`, `.vtt`, and `.jpg` poster via the `audio-image-subtitle-video` skill pipeline (`make_video.py --scene`).
+- Expanded from 10 to **11 scenes**, adding a dedicated **Scene 6 (`2:03`)** covering Q-Time (Cu seed oxidation, fluorine/chlorine corrosion, FOUP staging & Slot 1→25 ramps, and OSAT bumping/RDL sidewall plating thinning) featuring Figure 4.4 and both credited CC BY 4.0 Cu micrographs.
+- Updated `#playbook-overview-video` in `index.html` with the 4:37 label and 11 synchronized chapter-jump buttons, bumped header/footer revision to Rev. BD, and updated both timestamps to `2026-12-21 14:43 (Asia/Taipei)`.
+
+---
 ## 2026-12-21 — Google Antigravity — Rev. BC: §5.9 OSAT & advanced packaging Q-Time, sidewall plating thinning & magazine-order effects
 
 - Added bilingual subsection **§5.9 OSAT & Advanced Packaging Q-Time Control, Sidewall Plating Thinning & Magazine-Order Effects** (`#sec_5_9`) at the end of Phase 5, cross-linked with §4.7 and §4.7.3, and synchronized into both mobile (`details.toc-m`) and desktop (`nav.toc`) TOCs.
