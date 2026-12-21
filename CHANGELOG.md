@@ -8,6 +8,15 @@ Entry format / 格式:
 `## YYYY-MM-DD — <agent> — <short title>` then bullets: what changed, why, caveats for the next agent.
 
 ---
+## 2026-12-21 — Google Antigravity — Rev. BA: §4.7 Q-Time control, Cu oxidation/loss & fluorine corrosion
+
+- Added new bilingual subsection **§4.7 Q-Time (Queue Time) Control, Cu Loss/Oxidation & Fluorine Corrosion Analysis** at the end of Phase 4 (`#sec_4_7`), synchronized into both mobile (`details.toc-m`, also removing a duplicate `4.6` entry) and desktop (`nav.toc`, adding `4.6` and `4.7`) TOCs.
+- Added **Figure 4.4** (`#fig44-svg`), a theme-aware inline SVG showing (A) the MES queue-time ($\Delta t$) yield/resistance cliff and (B) three surface degradation mechanisms (Cu oxidation/undercut loss, fluorine/chlorine halogen corrosion, and native oxide regrowth / litho PED).
+- Added **Table 4.7.1** covering the 6 critical Q-time loops (Pre-Clean, Litho PED, Metal Etch→Strip, Cu Seed/CMP→ECP/Cap, Porous ULK→Barrier, OSAT Plasma Clean/MSL), plus diagnostic signatures and standard fab controls (MES interlocks, $\text{N}_2$ FOUPs, AMC filtration, RTD dispatch).
+- Added two verified **CC BY 4.0** open-access micrographs under `assets/qtime/`: `qtime_tsv_cu_seed_oxidation_xray.jpg` (Shen & Chen, *Nanoscale Res. Lett.* 2017, Fig. 16, 21.9 KB) and `cu_undercut_corrosion_sem.jpg` (Liu et al., *Materials* 2024, Fig. 3, 56.8 KB), with full author/DOI credits in §4.7.2 and Appendix D. Documented transparently that no CC-licensed SEM of fluorine-induced $\text{AlF}_3$ bond-pad corrosion was found on Commons/PMC.
+- Bumped header and footer revision to Rev. BA and updated both timestamps to `2026-12-21 14:17 (Asia/Taipei)`.
+
+---
 ## 2026-12-21 — Google Antigravity — Rev. AZ: 1080p English overview video (Phase 0–10)
 
 - Generated a 3:57 1080p narrated English overview video covering the full playbook (Phase 0–10) using the `audio-image-subtitle-video` skill pipeline (`make_video.py --scene` across 10 dark-mode English slides captured from `index.html`, with `edge-tts` `en-US-GuyNeural` narration and burned-in English subtitles).

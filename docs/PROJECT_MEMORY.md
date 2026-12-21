@@ -28,6 +28,7 @@ Rules live in `AGENTS.md`; the change history lives in `CHANGELOG.md`. Keep entr
 ## Image provenance (decided 2026-11-04, user: "replace with sourced photo if any, otherwise label illustration")
 
 - Real, credited photos (Wikimedia Commons, author and license under each card; `REAL_PHOTO_PATHS` in JS lists them): all 7 in `assets/fa/`, plus `top10/10_serdes_eye_closure.png` (A. D. Zonenberg, CC BY 4.0), `litho/07_line_edge_roughness.jpg` (NIST/SEMATECH, public domain) and `litho/08_standing_waves.jpg` (J. Drouard, CAMECA, CC BY-SA 3.0). 2026-11-04 · Claude Code
+- Real, credited CC BY 4.0 micrographs in `assets/qtime/` (§4.7.2): `qtime_tsv_cu_seed_oxidation_xray.jpg` (W.-W. Shen & K.-N. Chen, *Nanoscale Res. Lett.* 2017, doi:10.1186/s11671-017-1831-4, Fig. 16) and `cu_undercut_corrosion_sem.jpg` (D. Liu et al., *Materials* 2024, doi:10.3390/ma17205008, Fig. 3). No free CC-licensed SEM was found on Commons/PMC for fluorine-induced AlF3 bond-pad corrosion, so it is shown as a schematic in Fig. 4.4(B). 2026-12-21 · Google Antigravity
 - Every other image in `assets/top10/`, `assets/scratch/` and `assets/litho/` has no findable source (likely AI-generated). Each is tagged 「示意圖 / Illustration」. New images must either carry a verified credit or this tag. 2026-11-04 · Claude Code
 
 - The replaced originals (12 litho crops, the 2 litho atlas sheets, the old Top-10 #10 eye image) are kept in `assets/archive/` (user request). The page does not reference them. See `assets/archive/README.md`. 2026-11-04 · Claude Code

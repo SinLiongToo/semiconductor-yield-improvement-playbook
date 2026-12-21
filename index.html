@@ -1348,7 +1348,7 @@
       </div>
       <div>
         <span class="zh">版次狀態</span><span class="en">Revision</span>
-        <b>Rev. AZ (Playbook Overview Video)</b>
+        <b>Rev. BA (Q-Time Control &amp; Cu/F Micrographs)</b>
       </div>
       <div>
         <span class="zh">適用對象</span><span class="en">Audience</span>
@@ -1356,7 +1356,7 @@
       </div>
       <div>
         <span class="zh">最後修訂</span><span class="en">Last Updated</span>
-        <b>2026-12-21 05:30 (Asia/Taipei)</b>
+        <b>2026-12-21 14:17 (Asia/Taipei)</b>
       </div>
     </div>
   </header>
@@ -1431,8 +1431,8 @@
           <li><a href="#sec_4_3"><span class="zh">4.3 批次相依性 (Lot Dependency)</span><span class="en">4.3 Lot Dependency Root Causes</span></a></li>
           <li><a href="#sec_4_4"><span class="zh">4.4 先進製程控制 (APC) 演算法</span><span class="en">4.4 Advanced Process Control</span></a></li>
           <li><a href="#sec_4_5"><span class="zh">4.5 機台腔體共模統計歸因</span><span class="en">4.5 Chamber Commonality</span></a></li>
-            <li><a href="#sec_4_6"><span class="zh">4.6 微影光阻 12 大缺陷與晶圓廠對接</span><span class="en">4.6 Litho Defects &amp; Fab Protocol</span></a></li>
-            <li><a href="#sec_4_6"><span class="zh">4.6 微影光阻 12 大缺陷與晶圓廠對接</span><span class="en">4.6 Litho Defects &amp; Fab Protocol</span></a></li>
+          <li><a href="#sec_4_6"><span class="zh">4.6 微影光阻 12 大缺陷與晶圓廠對接</span><span class="en">4.6 Litho Defects &amp; Fab Protocol</span></a></li>
+          <li><a href="#sec_4_7"><span class="zh">4.7 Q-Time 製程等候時間管控與銅氧化／氟化腐蝕</span><span class="en">4.7 Q-Time Control &amp; Cu/F Corrosion</span></a></li>
         </ul>
       </li>
       <li>
@@ -1606,6 +1606,8 @@
             <li><a href="#sec_4_3"><span class="zh">4.3 批次相依性 (Lot Dependency)</span><span class="en">4.3 Lot Dependency Root Causes</span></a></li>
             <li><a href="#sec_4_4"><span class="zh">4.4 先進製程控制 (APC) 演算法</span><span class="en">4.4 Advanced Process Control</span></a></li>
             <li><a href="#sec_4_5"><span class="zh">4.5 機台腔體共模統計歸因</span><span class="en">4.5 Chamber Commonality</span></a></li>
+            <li><a href="#sec_4_6"><span class="zh">4.6 微影光阻 12 大缺陷與晶圓廠對接</span><span class="en">4.6 Litho Defects &amp; Fab Protocol</span></a></li>
+            <li><a href="#sec_4_7"><span class="zh">4.7 Q-Time 等候時間管控與銅／氟化腐蝕</span><span class="en">4.7 Q-Time Control &amp; Cu/F Corrosion</span></a></li>
           </ul>
         </li>
         <li>
@@ -9882,6 +9884,265 @@
             </ul>
           </div>
 
+          <h3 id="sec_4_7">
+            <span class="zh">4.7 Q-Time（製程等候時間）管控、銅損失／氧化與氟化腐蝕異常分析</span>
+            <span class="en">4.7 Q-Time (Queue Time) Control, Cu Loss/Oxidation &amp; Fluorine Corrosion Analysis</span>
+          </h3>
+          <p>
+            <span class="zh">
+              <b>Q-Time（Queue Time，製程等候時間）</b>是指晶圓完成上一道關鍵工序（Track-Out）到投入下一道工序（Track-In）之間所允許的<b>最大等候時間上限</b>。當晶圓因機台保養（PM）、非計畫當機（Unscheduled Down）或產線瓶頸而在傳載盒（FOUP）或站點間滯留時，剛裸露的高活性表面（裸矽、銅導線、阻障／晶種層、多孔超低介電層 ULK、或蝕刻後殘留鹵素之金屬表面）會持續與潔淨室環境中的氧氣（\(\text{O}_2\)）、水氣（\(\text{H}_2\text{O}\)）及氣載分子污染物（AMC，如胺類 \(\text{NH}_3\)、酸氣與有機物）發生化學反應。一旦等候時間 \(\Delta t = t_{\text{in}}(B) - t_{\text{out}}(A)\) 超過 Q-Time 門檻，不僅引發即時的參數偏移與良率暴跌，更會埋下高溫老化（HTOL）、電遷移（EM）與時間相依介電崩潰（TDDB）等<b>潛在可靠度逃逸（Latent Reliability Escape）</b>。
+            </span>
+            <span class="en">
+              <b>Q-Time (Queue Time)</b> is the <b>maximum allowable waiting window</b> between track-out of one critical process step and track-in of the next downstream step. Whenever wafers sit idle due to tool PM, unplanned downtime, or bottleneck congestion, freshly exposed reactive surfaces—bare silicon, copper lines, PVD seed layers, porous ultra-low-\(k\) (ULK) sidewalls, or post-etch halogen-bearing metal—react continuously with ambient \(\text{O}_2\), moisture (\(\text{H}_2\text{O}\)), and airborne molecular contaminants (AMCs such as amines \(\text{NH}_3\), acids, and organics). Once \(\Delta t = t_{\text{in}}(B) - t_{\text{out}}(A)\) breaches the Q-Time limit, wafers suffer both immediate parametric/yield cliffs and <b>latent reliability escapes</b> in HTOL, electromigration (EM), and TDDB.
+            </span>
+          </p>
+
+          <figure>
+            <svg id="fig44-svg" viewBox="0 0 1020 390" style="width:100%; height:auto; font-family:var(--font-mono, monospace);" xmlns="http://www.w3.org/2000/svg">
+              <g fill="var(--ink)">
+                <!-- Panel A: MES Q-Time Yield & Parametric Cliff -->
+                <rect x="10" y="10" width="490" height="370" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+                <text class="zh" x="25" y="34" font-size="13" font-weight="700" fill="var(--accent)">(A) MES 等候時間 Δt 與良率／接觸電阻懸崖效應</text>
+                <text class="en" x="25" y="34" font-size="13" font-weight="700" fill="var(--accent)">(A) MES Queue Time (Δt) Yield &amp; Resistance Cliff</text>
+
+                <!-- Zones -->
+                <rect x="65" y="60" width="165" height="235" fill="var(--good-soft)" opacity="0.55"/>
+                <rect x="230" y="60" width="85" height="235" fill="var(--warn-soft)" opacity="0.65"/>
+                <rect x="315" y="60" width="160" height="235" fill="var(--danger-soft)" opacity="0.65"/>
+
+                <!-- Zone labels -->
+                <text class="zh" x="147" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--good)">安全窗口</text>
+                <text class="en" x="147" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--good)">Safe Window</text>
+                <text class="zh" x="272" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">預警/優先派工</text>
+                <text class="en" x="272" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">Warn / RTD</text>
+                <text class="zh" x="395" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">逾時鎖批 (Hold)</text>
+                <text class="en" x="395" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">Q-Time Breach</text>
+
+                <!-- Axes -->
+                <line x1="65" y1="295" x2="475" y2="295" stroke="var(--ink)" stroke-width="1.5"/>
+                <line x1="65" y1="60" x2="65" y2="295" stroke="var(--ink)" stroke-width="1.5"/>
+                <line x1="315" y1="60" x2="315" y2="295" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+                <!-- Yield curve (blue/good -> drop) -->
+                <path d="M 70 105 L 235 108 C 280 110, 305 118, 322 145 C 345 185, 375 245, 468 272" fill="none" stroke="var(--accent)" stroke-width="3"/>
+                <!-- Rc/Rv curve (orange/red rise) -->
+                <path d="M 70 268 L 235 264 C 285 260, 308 242, 326 205 C 350 155, 385 108, 468 92" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-dasharray="6,3"/>
+
+                <!-- Curve labels -->
+                <text class="zh" x="125" y="99" font-size="10.5" font-weight="700" fill="var(--accent)">CP / FT 良率 (%)</text>
+                <text class="en" x="125" y="99" font-size="10.5" font-weight="700" fill="var(--accent)">CP / FT Yield (%)</text>
+                <text class="zh" x="330" y="114" font-size="10.5" font-weight="700" fill="var(--danger)">Rc / Rv 急升</text>
+                <text class="en" x="330" y="114" font-size="10.5" font-weight="700" fill="var(--danger)">Rc / Rv Spike</text>
+                <text class="zh" x="272" y="218" text-anchor="middle" font-size="9.5" fill="var(--warn)">HTOL/EM 潛在逃逸</text>
+                <text class="en" x="272" y="218" text-anchor="middle" font-size="9.5" fill="var(--warn)">Latent EM Escape</text>
+
+                <!-- X-axis labels -->
+                <text x="65" y="313" text-anchor="middle" font-size="10" fill="var(--ink-soft)">0 h</text>
+                <text x="230" y="313" text-anchor="middle" font-size="10" fill="var(--warn)">0.7×Q</text>
+                <text x="315" y="313" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">Q_limit</text>
+                <text x="468" y="313" text-anchor="middle" font-size="10" fill="var(--ink-soft)">≫ Q</text>
+                <text class="zh" x="270" y="338" text-anchor="middle" font-size="11" fill="var(--ink)">實測等候時間 Δt = t_in(Step B) − t_out(Step A)</text>
+                <text class="en" x="270" y="338" text-anchor="middle" font-size="11" fill="var(--ink)">Actual Queue Time Δt = t_in(Step B) − t_out(Step A)</text>
+                <text class="zh" x="270" y="362" text-anchor="middle" font-size="10" fill="var(--ink-soft)">N₂ 充氮 FOUP 與 AMC 過濾可顯著延緩右移懸崖</text>
+                <text class="en" x="270" y="362" text-anchor="middle" font-size="10" fill="var(--ink-soft)">N₂-purged FOUPs &amp; AMC filtration shift the cliff right</text>
+
+                <!-- Panel B: Three Q-Time Chemical Degradation Mechanisms -->
+                <rect x="520" y="10" width="490" height="370" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+                <text class="zh" x="535" y="34" font-size="13" font-weight="700" fill="var(--accent)">(B) 長 Q-Time 引發之三大微觀腐蝕／氧化機理（示意）</text>
+                <text class="en" x="535" y="34" font-size="13" font-weight="700" fill="var(--accent)">(B) Three Q-Time Surface Degradation Pathways (Schematic)</text>
+
+                <!-- Card 1: Cu Oxidation & Loss -->
+                <rect x="536" y="52" width="458" height="96" rx="6" fill="var(--surface)" stroke="var(--danger)" stroke-width="1.4"/>
+                <text class="zh" x="550" y="72" font-size="11.5" font-weight="700" fill="var(--danger)">1. 銅氧化、晶種損耗與電鍍空洞 (Cu Oxidation &amp; Loss)</text>
+                <text class="en" x="550" y="72" font-size="11.5" font-weight="700" fill="var(--danger)">1. Cu Surface Oxidation, Undercut Loss &amp; Plating Voids</text>
+                <text x="550" y="92" font-size="10.5" fill="var(--ink)">Cu + O₂ / H₂O → Cu₂O / CuO (porous, poor adhesion)</text>
+                <text class="zh" x="550" y="112" font-size="10.5" fill="var(--ink-soft)">• PVD 晶種層氧化 → TSV/Via 電鍍填洞失敗、高通孔電阻 Rv</text>
+                <text class="en" x="550" y="112" font-size="10.5" fill="var(--ink-soft)">• Oxidized PVD seed → TSV/via ECP voids &amp; elevated Rv</text>
+                <text class="zh" x="550" y="131" font-size="10.5" fill="var(--ink-soft)">• CMP/去阻延遲 → 伽凡尼銅側蝕 (Undercut)、SIV 與 EM 壽命銳減</text>
+                <text class="en" x="550" y="131" font-size="10.5" fill="var(--ink-soft)">• Strip/CMP delay → galvanic Cu undercut, SIV &amp; degraded EM</text>
+
+                <!-- Card 2: Fluorine / Chlorine Corrosion -->
+                <rect x="536" y="162" width="458" height="96" rx="6" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.4"/>
+                <text class="zh" x="550" y="182" font-size="11.5" font-weight="700" fill="var(--warn)">2. 氟化／氯化殘留鹵素腐蝕 (Fluorine &amp; Halogen Corrosion)</text>
+                <text class="en" x="550" y="182" font-size="11.5" font-weight="700" fill="var(--warn)">2. Fluorine / Chlorine Post-Etch Halogen Corrosion</text>
+                <text x="550" y="202" font-size="10.5" fill="var(--ink)">Residual F⁻ / Cl⁻ + H₂O → HF / HCl → AlF₃·xH₂O / Cu-pitting</text>
+                <text class="zh" x="550" y="222" font-size="10.5" fill="var(--ink-soft)">• 蝕刻後未即時去膠清洗 → 鋁墊「花狀氟化腐蝕」與銅線咬蝕 (Mouse Bites)</text>
+                <text class="en" x="550" y="222" font-size="10.5" fill="var(--ink-soft)">• Delayed post-etch strip → Al pad "flower" corrosion &amp; mouse bites</text>
+                <text class="zh" x="550" y="241" font-size="10.5" fill="var(--ink-soft)">• 造成打線不沾黏 (NSOP)、高漏電、導線斷路或金屬鬚短路</text>
+                <text class="en" x="550" y="241" font-size="10.5" fill="var(--ink-soft)">• Drives wire-bond NSOP, leakage, open circuits &amp; whisker shorts</text>
+
+                <!-- Card 3: Native Oxide & Litho PED -->
+                <rect x="536" y="272" width="458" height="92" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+                <text class="zh" x="550" y="292" font-size="11.5" font-weight="700" fill="var(--accent)">3. 自然氧化層再生與微影曝光後延遲 (Native Oxide &amp; PED)</text>
+                <text class="en" x="550" y="292" font-size="11.5" font-weight="700" fill="var(--accent)">3. Native SiO₂ Regrowth &amp; Litho Post-Exposure Delay (PED)</text>
+                <text x="550" y="312" font-size="10.5" fill="var(--ink)">Bare Si + O₂/H₂O → SiO₂ | DUV/EUV Resist + NH₃ → T-Topping</text>
+                <text class="zh" x="550" y="332" font-size="10.5" fill="var(--ink-soft)">• Pre-clean 逾時 → EOT/Vth 偏移、矽化物異常、閘極 TDDB 惡化</text>
+                <text class="en" x="550" y="332" font-size="10.5" fill="var(--ink-soft)">• Pre-clean overrun → EOT/Vth shift, poor silicide &amp; gate TDDB</text>
+                <text class="zh" x="550" y="351" font-size="10.5" fill="var(--ink-soft)">• 曝光→PEB 延遲 → 光酸中和產生 T-Topping、CD 漂移與橋接</text>
+                <text class="en" x="550" y="351" font-size="10.5" fill="var(--ink-soft)">• Expose→PEB delay → acid neutralization, T-topping &amp; bridging</text>
+              </g>
+            </svg>
+            <figcaption>
+              <span class="zh">圖 4.4：(A) MES 製程等候時間（Q-Time）良率與接觸電阻懸崖模型；(B) 逾時等候所誘發之銅氧化損失、氟／氯鹵素腐蝕與自然氧化層／微影 PED 退化機理示意圖。</span>
+              <span class="en">Figure 4.4: (A) MES queue-time (Q-time) yield and contact-resistance cliff model; (B) schematic of three surface degradation pathways—Cu oxidation/loss, fluorine/chlorine halogen corrosion, and native oxide / litho PED.</span>
+            </figcaption>
+          </figure>
+
+          <h4>
+            <span class="zh">4.7.1 六大高敏感度 Q-Time 關鍵製程迴路對照表</span>
+            <span class="en">4.7.1 Six Critical Q-Time Process Loops &amp; Failure Modes</span>
+          </h4>
+          <table>
+            <thead>
+              <tr>
+                <th><span class="zh">製程迴路 (Step A → Step B)</span><span class="en">Process Loop (Step A → Step B)</span></th>
+                <th><span class="zh">典型 Q-Time 上限</span><span class="en">Typical Q-Time</span></th>
+                <th><span class="zh">物理／化學機理</span><span class="en">Physical / Chemical Mechanism</span></th>
+                <th><span class="zh">良率、參數與可靠度衝擊</span><span class="en">Yield / Parametric / Reliability Impact</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="zh"><b>預清洗 (HF Dip) → 閘極氧化／磊晶／矽化物</b></span><span class="en"><b>Pre-Clean (HF Dip) → Gate Ox / Epi / Silicide</b></span></td>
+                <td><span class="zh">1–4 小時</span><span class="en">1–4 hrs</span></td>
+                <td><span class="zh">裸矽表面<b>自然氧化層（Native \(\text{SiO}_2\)）再生</b>與有機 AMC 吸附</span><span class="en"><b>Native \(\text{SiO}_2\) regrowth</b> &amp; organic AMC adsorption on bare Si</span></td>
+                <td><span class="zh">\(V_{th}\) 偏移、EOT 漂移、接觸電阻 \(R_c\) 飆升、閘極氧化層 TDDB 惡化</span><span class="en">\(V_{th}\) shift, EOT drift, elevated \(R_c\), gate-oxide TDDB degradation</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>微影：曝光 → 曝光後烘烤 (PEB)</b><br><i>(Post-Exposure Delay, PED)</i></span><span class="en"><b>Litho: Expose → Post-Exposure Bake (PEB)</b><br><i>(Post-Exposure Delay, PED)</i></span></td>
+                <td><span class="zh">15–60 分鐘</span><span class="en">15–60 min</span></td>
+                <td><span class="zh">潔淨室氣載胺類（\(\text{NH}_3\)）中和化學增幅光阻表面光酸，以及酸擴散</span><span class="en">Airborne amines (\(\text{NH}_3\)) neutralize surface photo-acid; acid diffusion</span></td>
+                <td><span class="zh"><b>T-Topping</b>、CD 關鍵尺寸漂移、線寬橋接／殘膠（Scumming）、腳化（Footing）</span><span class="en"><b>T-topping</b>, CD drift, bridging/scumming, resist footing (DUV/EUV)</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>鋁／金屬蝕刻 → 去阻灰化／濕式清洗</b></span><span class="en"><b>Al / Metal Etch → Post-Etch Ash / Wet Strip</b></span></td>
+                <td><span class="zh">1–2 小時</span><span class="en">1–2 hrs</span></td>
+                <td><span class="zh">殘留氯離子（\(\text{Cl}^-\)）或氟離子（\(\text{F}^-\)）與環境水氣反應生成 HCl／HF</span><span class="en">Residual \(\text{Cl}^-\) / \(\text{F}^-\) reacts with ambient \(\text{H}_2\text{O}\) to form HCl/HF</span></td>
+                <td><span class="zh"><b>金屬腐蝕、氟化鋁（\(\text{AlF}_3\cdot x\text{H}_2\text{O}\)）花狀結晶、咬蝕（Mouse Bites）</b>→ 斷路或微鬚短路</span><span class="en"><b>Metal corrosion, \(\text{AlF}_3\cdot x\text{H}_2\text{O}\) pad blooms, mouse bites</b> → opens or whisker shorts</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>銅阻障／晶種層 → 電鍍 (ECP)</b><br>或 <b>Cu CMP → 保護蓋層 (SiCN/Co)</b></span><span class="en"><b>Cu Barrier/Seed → ECP</b><br>or <b>Cu CMP → Cap Layer (SiCN/Co)</b></span></td>
+                <td><span class="zh">2–8 小時</span><span class="en">2–8 hrs</span></td>
+                <td><span class="zh"><b>銅表面氧化（\(\text{Cu}_2\text{O}/\text{CuO}\)）</b>、BTA 腐蝕抑制劑失效與伽凡尼銅損失（Undercut）</span><span class="en"><b>Cu oxidation (\(\text{Cu}_2\text{O}/\text{CuO}\))</b>, BTA inhibitor breakdown &amp; galvanic Cu undercut loss</span></td>
+                <td><span class="zh">通孔電阻 \(R_v\) 飆高、填洞空洞、蓋層附著力差、<b>應力空洞 (SIV)</b> 與 <b>電遷移 (EM)</b> 壽命崩潰</span><span class="en">High via resistance \(R_v\), plating voids, poor cap adhesion, <b>SIV</b> &amp; degraded <b>EM</b> lifetime</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>多孔超低介電層 (ULK) 蝕刻／去膠 → 阻障層沉積</b></span><span class="en"><b>Porous ULK Etch/Ash → Liner/Barrier Dep</b></span></td>
+                <td><span class="zh">2–6 小時</span><span class="en">2–6 hrs</span></td>
+                <td><span class="zh">電漿損傷後呈親水性之多孔側壁快速吸收環境水氣</span><span class="en">Hydrophilic plasma-damaged porous sidewalls absorb ambient moisture</span></td>
+                <td><span class="zh">介電常數 \(k\) 值上升（RC 延遲／\(F_{\max}\) 下降）、<b>層間 TDDB 惡化</b>、後續熱製程釋氣起泡</span><span class="en">\(k\)-value drift (RC delay / \(F_{\max}\) drop), <b>inter-metal TDDB</b>, thermal outgassing &amp; blistering</span></td>
+              </tr>
+              <tr>
+                <td><span class="zh"><b>封測 OSAT：電漿清洗 → 打線／底填</b><br>及 <b>烘烤 → 迴焊 (MSL)</b></span><span class="en"><b>OSAT: Plasma Clean → Wire Bond / Underfill</b><br>&amp; <b>Baking → Reflow (MSL)</b></span></td>
+                <td><span class="zh">4–24 小時</span><span class="en">4–24 hrs</span></td>
+                <td><span class="zh">焊墊再氧化、氟殘留活化或基板／封膠重新吸濕</span><span class="en">Bond-pad re-oxidation, fluorine-residue activation, or moisture re-absorption</span></td>
+                <td><span class="zh">打線不沾黏（NSOP）、焊球剝離（Ball Lift）、介面分層與迴焊<b>爆米花效應（Popcorning）</b></span><span class="en">Non-stick on pad (NSOP), ball lift, interfacial delamination &amp; reflow <b>popcorning</b></span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>
+            <span class="zh">4.7.2 公開文獻實物顯微證據：長 Q-Time 銅晶種氧化空洞與銅側蝕損失</span>
+            <span class="en">4.7.2 Public Open-Access Micrographs: Q-Time Cu Seed Oxidation Voids &amp; Cu Corrosion Undercut</span>
+          </h4>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap:18px; margin:16px 0 14px 0;">
+            <div class="fa-card">
+              <div class="fa-card-img-wrap" style="background:#0f1614; height:210px;">
+                <img src="assets/qtime/qtime_tsv_cu_seed_oxidation_xray.jpg" alt="X-ray images showing queue time after Cu seed layer deposition at 10 x 100 um TSVs" style="object-fit:contain; background:#fff; padding:6px;">
+                <span class="fa-card-badge">X-Ray | Q-Time 0–14 Days</span>
+              </div>
+              <div class="fa-card-body">
+                <div class="fa-card-title">
+                  <span class="zh">1. 銅晶種層 Q-Time 逾時氧化導致 TSV 填銅空洞</span>
+                  <span class="en">1. Cu Seed Layer Q-Time Oxidation Driving TSV Filling Voids</span>
+                </div>
+                <p class="fa-card-desc">
+                  <span class="zh">10 μm × 100 μm 矽穿孔（TSV）在 PVD 銅晶種層沉積後，分別等候 0 天、6 天、10 天與 14 天再電鍍之 X-Ray 實測。第 10 天與第 14 天（紅箭頭處）因晶種表面氧化導致電鍍填銅失效與內部空洞。</span>
+                  <span class="en">X-ray inspection of 10 μm × 100 μm TSVs plated after 0, 6, 10, and 14 days of queue time following PVD Cu seed deposition. By 10–14 days (red arrows), Cu seed oxidation triggers incomplete electroplating and internal filling voids.</span>
+                </p>
+                <div class="fa-card-meta">
+                  <span><span class="zh">出處：</span><span class="en">Credit: </span><a href="https://doi.org/10.1186/s11671-017-1831-4" target="_blank" rel="noopener noreferrer">W.-W. Shen &amp; K.-N. Chen, <i>Nanoscale Res. Lett.</i> (2017), Fig. 16</a> · CC BY 4.0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fa-card">
+              <div class="fa-card-img-wrap" style="background:#0f1614; height:210px;">
+                <img src="assets/qtime/cu_undercut_corrosion_sem.jpg" alt="Cross-sectional FE-SEM of Cu undercut corrosion, microholes and microcracks" style="object-fit:contain; background:#fff; padding:4px;">
+                <span class="fa-card-badge">FE-SEM | 0.5 μm Scale</span>
+              </div>
+              <div class="fa-card-body">
+                <div class="fa-card-title">
+                  <span class="zh">2. 濕式去阻與電化學伽凡尼效應引發之銅損失與側蝕（Cu Undercut）</span>
+                  <span class="en">2. Galvanic Corrosion &amp; Cu Loss / Undercut in Wet Stripping</span>
+                </div>
+                <p class="fa-card-desc">
+                  <span class="zh">MoNb/Cu 堆疊電極在蝕刻與多次濕式去阻後之斷面 FE-SEM（a–d）與機理示意（e–f）：介面微孔、微裂縫與明顯的銅底部側蝕損失（Undercut 由 0.128 μm 惡化至 0.353 μm），展現化學殘留與時間累積下之銅腐蝕型態。</span>
+                  <span class="en">Cross-sectional FE-SEM (a–d) and mechanism/statistics (e–f) of MoNb/Cu stacked electrodes after etching and repeated wet stripping, showing microholes, microcracks, and progressive galvanic Cu undercut loss (0.128 μm → 0.353 μm).</span>
+                </p>
+                <div class="fa-card-meta">
+                  <span><span class="zh">出處：</span><span class="en">Credit: </span><a href="https://doi.org/10.3390/ma17205008" target="_blank" rel="noopener noreferrer">D. Liu et al., <i>Materials</i> 17(20), 5008 (2024), Fig. 3</a> · CC BY 4.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-soft); margin-top:4px;">
+            <span class="zh">註：以上兩張為經查證之 CC BY 4.0 公開學術實拍影像（非示意圖）。針對「氟化腐蝕（\(\text{AlF}_3\cdot x\text{H}_2\text{O}\) 鋁墊花狀腐蝕）」目前在 Wikimedia Commons 與 PubMed Central 尚未找到明確 CC 授權之半導體焊墊實拍 SEM，因此於圖 4.4(B) 以工程機理示意呈現，避免未授權轉載。</span>
+            <span class="en">Note: Both cards above are verified open-access CC BY 4.0 micrographs. Because no verified CC-licensed SEM of fluorine-induced semiconductor bond-pad corrosion (\(\text{AlF}_3\cdot x\text{H}_2\text{O}\)) was found on Wikimedia Commons or PubMed Central, its mechanism is presented as an engineering schematic in Fig. 4.4(B) to respect third-party copyright.</span>
+          </p>
+
+          <div class="callout warn">
+            <div class="callout-title">
+              <span>🔍</span>
+              <span class="zh">如何從良率數據一眼揪出 Q-Time 異常？（四大診斷指紋）</span>
+              <span class="en">How a Q-Time Excursion Shows Up in Yield Data (4 Diagnostic Signatures)</span>
+            </div>
+            <ul>
+              <li>
+                <span class="zh"><b>MES 時間戳懸崖（決定性鐵證）</b>：直接將 WAT/CP 參數（\(R_c\)、Via-Chain 電阻、\(V_{th}\)、\(I_{ddq}\)）或良率對實測等候時間 \(\Delta t = t_{\text{in}}(B) - t_{\text{out}}(A)\) 作散佈圖；若超過特定小時數後呈現斷崖式劣化，即可鎖定 Q-Time 根因。</span>
+                <span class="en"><b>MES Timestamp Cliff (The Smoking Gun)</b>: Plot WAT/CP parametrics (\(R_c\), via-chain resistance, \(V_{th}\), \(I_{ddq}\)) or bin yield against \(\Delta t = t_{\text{in}}(B) - t_{\text{out}}(A)\). A sharp cliff past a threshold confirms a Q-time excursion.</span>
+              </li>
+              <li>
+                <span class="zh"><b>與機台當機高度同步的批次階梯掉落</b>：只有排在 PM 或非計畫停機後方的少數批次受創，而同一腔體（Chamber）在當機前後正常流轉的批次皆健康——這是區分「Q-Time 逾時」與「機台腔體漂移」的關鍵。</span>
+                <span class="en"><b>Lot-Level Step Drop Tied to Tool Downtime</b>: Only lots queued behind a PM or unscheduled tool down degrade, while earlier and later lots on the exact same chamber remain clean—distinguishing Q-time from chamber drift.</span>
+              </li>
+              <li>
+                <span class="zh"><b>晶圓邊緣或 FOUP 門側梯度</b>：靠近 FOUP 門縫的片號（Slot）或晶圓外環（Wafer Edge）接觸較多 \(\text{O}_2/\text{H}_2\text{O}\)/AMC，劣化往往更嚴重，容易在晶圓圖上偽裝成「邊緣環（Edge Ring）」假象。</span>
+                <span class="en"><b>Wafer-Edge or FOUP-Door Gradient</b>: Slots nearest the FOUP door or dies at the wafer edge experience higher \(\text{O}_2/\text{H}_2\text{O}\)/AMC exposure, often mimicking an edge-ring wafer signature.</span>
+              </li>
+              <li>
+                <span class="zh"><b>靜默可靠度逃逸（Silent Reliability Escape）</b>：輕度逾時晶粒在 \(t=0\) 的 CP/FT 測試仍可能通過，但在後續 HTOL、Burn-In、EM 或 TDDB 驗證時提前失效，屬於高風險潛在可靠度缺陷。</span>
+                <span class="en"><b>Silent Reliability Escape</b>: Mild Q-time violations may still pass \(t=0\) CP/FT yet fail early in HTOL, Burn-In, EM, or TDDB—making Q-time a classic latent reliability defect generator.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="callout good">
+            <div class="callout-title">
+              <span>🛡️</span>
+              <span class="zh">晶圓廠標準 Q-Time 管控與圍堵機制</span>
+              <span class="en">Standard Fab Q-Time Controls &amp; Containment</span>
+            </div>
+            <ul>
+              <li>
+                <span class="zh"><b>MES 硬體互鎖計時器（Hard Interlocks）</b>：設定三級自動門檻——預警（Warning，觸發優先派工）、逾時鎖批（Hold，工程處置）、以及受控重工（如允許時執行 HF Dip／濕式重洗）或報廢（Scrap）。</span>
+                <span class="en"><b>MES Hard Interlocks</b>: Automated timers enforce tiered thresholds—Warning (priority dispatch), Hold (engineering disposition), and controlled Rework (e.g., qualified HF dip / wet re-clean if structurally permitted) or Scrap.</span>
+              </li>
+              <li>
+                <span class="zh"><b>充氮傳載盒（\(\text{N}_2\)-Purged FOUP）與充氮儲櫃（e-Rack）</b>：持續以高純度乾燥氮氣吹掃，將盒內 \(\text{O}_2\) 與相對濕度（RH）壓低，實質延長安全 Q-Time 窗口。</span>
+                <span class="en"><b>\(\text{N}_2\)-Purged FOUPs &amp; Load Ports</b>: Continuous dry nitrogen purging suppresses \(\text{O}_2\)/\(\text{H}_2\text{O}\) inside the carrier and extends safe queue-time margins.</span>
+              </li>
+              <li>
+                <span class="zh"><b>AMC 化學濾網與微環境（Mini-Environment）</b>：針對微影區濾除鹼性胺類（\(\text{NH}_3\)）、針對銅製程與清洗區濾除酸性與鹵素氣體。</span>
+                <span class="en"><b>AMC Filtration &amp; Mini-Environments</b>: Targeted chemical filters remove bases (amines for litho) and acids/halogens (for cleans and Cu metallization).</span>
+              </li>
+              <li>
+                <span class="zh"><b>即時智慧派工系統（RTD Priority Dispatch）</b>：逼近 Q-Time 上限之在製品（WIP）自動獲得最高優先權插隊進站，防止瓶頸站點造成連鎖報廢。</span>
+                <span class="en"><b>Real-Time Dispatching (RTD)</b>: Lots approaching their Q-time limit automatically jump ahead of standard WIP in the dispatch queue.</span>
+              </li>
+            </ul>
+          </div>
+
         </div>
       </section>
 
@@ -18104,6 +18365,14 @@
                 <span style="font-size:12.5px; color:var(--ink-soft);"><span class="zh">I-PAT 方法專利</span><span class="en">Patent describing the I-PAT method</span></span>
               </li>
               <li>
+                W.-W. Shen and K.-N. Chen, "Three-Dimensional Integrated Circuit (3D IC) Key Technology: Through-Silicon Via (TSV)," <i>Nanoscale Research Letters</i>, vol. 12, 56, 2017. <a href="https://doi.org/10.1186/s11671-017-1831-4" target="_blank" rel="noopener noreferrer">DOI (CC BY 4.0)</a><br>
+                <span style="font-size:12.5px; color:var(--ink-soft);"><span class="zh">TSV 銅晶種層 Q-Time 等候逾時氧化與填銅空洞實測影像（4.7.2）</span><span class="en">TSV Cu seed layer Q-time oxidation and electroplating void X-ray series (4.7.2)</span></span>
+              </li>
+              <li>
+                D. Liu, L. Fang, Z. Huang et al., "Formation Mechanism and Prevention of Cu Undercut Defects in the Photoresist Stripping Process of MoNb/Cu Stacked Electrodes," <i>Materials</i>, vol. 17, no. 20, 5008, 2024. <a href="https://doi.org/10.3390/ma17205008" target="_blank" rel="noopener noreferrer">DOI (CC BY 4.0)</a><br>
+                <span style="font-size:12.5px; color:var(--ink-soft);"><span class="zh">濕式去阻與伽凡尼效應造成之銅損失與側蝕斷面 FE-SEM 實證（4.7.2）</span><span class="en">Cross-sectional FE-SEM evidence of galvanic Cu undercut corrosion during wet stripping (4.7.2)</span></span>
+              </li>
+              <li>
                 IATF 16949 (automotive QMS); VDA 6.3 (process audit); ISO 26262 (functional safety).<br>
                 <span style="font-size:12.5px; color:var(--ink-soft);"><span class="zh">車用品質系統、製程稽核、功能安全</span><span class="en">Automotive QMS, process audit, functional safety</span></span>
               </li>
@@ -18159,11 +18428,11 @@
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="badge badge-green" style="font-size:11px; padding:2px 8px;">● LIVE VERIFIED</span>
-        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. AZ</span>
+        <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);">Rev. BA</span>
       </div>
       <div style="font-family:var(--font-mono); font-size:12px; color:var(--ink);">
         <span class="zh">最後更新日期：</span><span class="en">Last Updated: </span>
-        <b style="color:var(--accent);">2026-12-21 05:30 (Asia/Taipei)</b>
+        <b style="color:var(--accent);">2026-12-21 14:17 (Asia/Taipei)</b>
       </div>
     </div>
   </footer>
